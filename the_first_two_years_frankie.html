@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The First Two Years — Frankie</title>
+  <meta name="description" content="The First Two Years: Free 1-on-1 career mentorship from Frankie for final-year students and early-career professionals." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafafa;
+      color: #0a0a0a;
+    }
+
+    /* Subtle scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tab transitions */
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom FAQ accordion icon */
+    details[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-black selection:text-white">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
+      <a href="#" class="font-display text-lg font-semibold tracking-tight text-black sm:text-xl">
+        The First Two Years<span class="text-neutral-400">.</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-7 text-sm font-medium text-neutral-600 md:flex">
+        <a href="#explore" class="transition hover:text-black">Explore</a>
+        <a href="#experience" class="transition hover:text-black">Experience</a>
+        <a href="#how-it-works" class="transition hover:text-black">How it works</a>
+        <a href="#faq" class="transition hover:text-black">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://forms.gle/uEikuGXWT58QnK9f9" target="_blank" rel="noopener noreferrer"
+          class="rounded-full bg-black px-5 py-2.5 text-xs font-medium text-white transition hover:bg-neutral-800 sm:px-6 sm:text-sm">
+          Apply now ↗
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="menuToggle" aria-label="Toggle menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-black md:hidden">
+          <svg id="menuIconOpen" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden border-t border-black/5 bg-white px-5 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-neutral-700">
+        <a href="#explore" class="mobile-link py-1.5">Explore</a>
+        <a href="#experience" class="mobile-link py-1.5">Experience</a>
+        <a href="#how-it-works" class="mobile-link py-1.5">How it works</a>
+        <a href="#faq" class="mobile-link py-1.5">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+
+    <!-- Compact Editorial Hero -->
+    <section class="py-14 md:py-20">
+      <div class="grid items-center gap-10 md:grid-cols-12">
+        <div class="md:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            Free 1-on-1 Mentorship · EN & ID
+          </span>
+
+          <h1 class="mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-black sm:text-6xl">
+            Clarity for your<br />
+            <span class="text-neutral-400">first two years.</span>
+          </h1>
+
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-neutral-600 sm:text-lg">
+            Hi, I'm Frankie. 10+ years across tech, consulting, and global ops in Jakarta & Dublin. Candid 45–60 min chats—no paywalls, just practical next steps.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="https://forms.gle/uEikuGXWT58QnK9f9" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-black px-7 py-3.5 text-sm font-medium text-white transition hover:bg-neutral-800">
+              Register your application <span>↗</span>
+            </a>
+            <a href="#explore"
+              class="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-medium text-black transition hover:border-black">
+              See what we cover
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Stats Bento Card -->
+        <div class="grid grid-cols-2 gap-3.5 md:col-span-5">
+          <div class="rounded-2xl border border-black/10 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-sm">
+            <p class="font-display text-3xl font-medium text-black">10+</p>
+            <p class="mt-1 text-xs text-neutral-500">Years in tech & consulting</p>
+          </div>
+          <div class="rounded-2xl border border-black/10 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-sm">
+            <p class="font-display text-3xl font-medium text-black">45–60</p>
+            <p class="mt-1 text-xs text-neutral-500">Minutes per session</p>
+          </div>
+          <div class="rounded-2xl border border-black/10 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-sm">
+            <p class="font-display text-3xl font-medium text-black">2–4</p>
+            <p class="mt-1 text-xs text-neutral-500">Sessions commitment</p>
+          </div>
+          <div class="rounded-2xl border border-black/10 bg-black p-5 text-white transition hover:-translate-y-0.5 hover:shadow-sm">
+            <p class="font-display text-3xl font-medium">Free</p>
+            <p class="mt-1 text-xs text-neutral-300">No cost — just help others</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Visual Strip -->
+      <div class="reveal mt-12 grid gap-4 sm:grid-cols-3">
+        <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-200">
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+            onerror="this.src='https://placehold.co/900x560/e5e5e5/171717?text=1-on-1+Chats'"
+            alt="Minimal modern office"
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <div class="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-black">
+            01 · 1-on-1 Chats
+          </div>
+        </div>
+        <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-200">
+          <img
+            src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80"
+            onerror="this.src='https://placehold.co/900x560/e5e5e5/171717?text=Consulting+to+Tech'"
+            alt="Clean architectural workspace"
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <div class="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-black">
+            02 · Consulting → Tech
+          </div>
+        </div>
+        <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-200">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+            onerror="this.src='https://placehold.co/900x560/e5e5e5/171717?text=Jakarta+to+Dublin'"
+            alt="Global collaboration"
+            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <div class="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-black">
+            03 · Jakarta → Dublin
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tabbed Section (Replaces 3 Long Wordy Sections) -->
+    <section id="explore" class="reveal border-t border-black/10 py-16">
+      <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">Explore</p>
+          <h2 class="mt-2 font-display text-3xl font-medium tracking-tight text-black">Everything you need to know</h2>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div class="inline-flex w-fit rounded-full border border-black/10 bg-white p-1" role="tablist" aria-label="Mentorship details">
+          <button data-tab="services" class="tab-btn rounded-full bg-black px-4 py-2 text-xs font-medium text-white transition sm:text-sm" role="tab" aria-selected="true">
+            What we cover
+          </button>
+          <button data-tab="why" class="tab-btn rounded-full px-4 py-2 text-xs font-medium text-neutral-600 transition hover:text-black sm:text-sm" role="tab" aria-selected="false">
+            Why it's free
+          </button>
+          <button data-tab="return" class="tab-btn rounded-full px-4 py-2 text-xs font-medium text-neutral-600 transition hover:text-black sm:text-sm" role="tab" aria-selected="false">
+            Expectations
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Services -->
+      <div id="tab-services" class="tab-panel active mt-8">
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-black/10 bg-white p-6 transition hover:border-black/30">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 font-display text-xs font-medium text-black">01</span>
+            <h3 class="mt-4 font-display text-xl font-medium text-black">CV & LinkedIn Review</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+              Turn university projects or early work into concise stories that stand out to recruiters.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-black/10 bg-white p-6 transition hover:border-black/30">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 font-display text-xs font-medium text-black">02</span>
+            <h3 class="mt-4 font-display text-xl font-medium text-black">Career Direction</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+              Explore strategy, ops, PM, or consulting—and navigate moving from consulting into tech.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-black/10 bg-white p-6 transition hover:border-black/30">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 font-display text-xs font-medium text-black">03</span>
+            <h3 class="mt-4 font-display text-xl font-medium text-black">Early Growth & Abroad</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+              Practical tips for thriving in your first 1–2 years and building a career overseas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Why it's free -->
+      <div id="tab-why" class="tab-panel mt-8">
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-black/10 bg-white p-7">
+            <h3 class="font-display text-xl font-medium text-black">Why the first two years matter</h3>
+            <p class="mt-3 text-sm leading-relaxed text-neutral-600">
+              Your first 1–2 years shape your habits, confidence, and trajectory—yet it's when most people feel most unsure. A few honest conversations can save months of guesswork.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-black/10 bg-white p-7">
+            <h3 class="font-display text-xl font-medium text-black">Why I offer this for free</h3>
+            <p class="mt-3 text-sm leading-relaxed text-neutral-600">
+              I started from scratch with no family connections. Generous mentors opened doors for me. Before moving to Dublin, I ran free math tuition—this mentorship continues that spirit.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: What I ask in return -->
+      <div id="tab-return" class="tab-panel mt-8">
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-black/10 bg-white p-7">
+            <span class="text-xs font-medium uppercase tracking-wider text-neutral-400">01 · Commitment</span>
+            <h3 class="mt-2 font-display text-xl font-medium text-black">Show up prepared</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+              Commit to <strong>2–4 sessions</strong> (45–60 min each), bring specific questions, and respect the time we set aside together.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-black/10 bg-white p-7">
+            <span class="text-xs font-medium uppercase tracking-wider text-neutral-400">02 · Impact</span>
+            <h3 class="mt-2 font-display text-xl font-medium text-black">Share what you learn</h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+              Pass along anything helpful you learn to friends, peers, or your community so the impact multiplies beyond our chat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Skills Compact Grid -->
+    <section id="experience" class="reveal border-t border-black/10 py-16">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">Experience</p>
+          <h2 class="mt-2 font-display text-3xl font-medium tracking-tight text-black">Where I've worked</h2>
+        </div>
+        <a href="https://www.linkedin.com/in/frankieho18/" target="_blank" rel="noopener noreferrer"
+          class="inline-flex w-fit items-center gap-1.5 rounded-full border border-black/15 bg-white px-5 py-2.5 text-xs font-medium text-black transition hover:border-black hover:bg-black hover:text-white sm:text-sm">
+          Learn more about my experience <span>↗</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-black/30">
+          <p class="text-xs text-neutral-400">2021 – Present · Dublin</p>
+          <h3 class="mt-1 font-display text-lg font-medium text-black">Google</h3>
+          <p class="mt-2 text-xs leading-relaxed text-neutral-600">Leading global operations initiatives using data, AI, and tooling across cross-functional teams.</p>
+        </div>
+        <div class="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-black/30">
+          <p class="text-xs text-neutral-400">2018 – 2021 · Dublin</p>
+          <h3 class="mt-1 font-display text-lg font-medium text-black">Meta</h3>
+          <p class="mt-2 text-xs leading-relaxed text-neutral-600">Trust & Safety ops and workforce planning across APAC, EMEA & NA.</p>
+        </div>
+        <div class="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-black/30">
+          <p class="text-xs text-neutral-400">2015 – 2018 · Jakarta</p>
+          <h3 class="mt-1 font-display text-lg font-medium text-black">Accenture</h3>
+          <p class="mt-2 text-xs leading-relaxed text-neutral-600">Digital transformation & strategy in CX and retail.</p>
+        </div>
+        <div class="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-black/30">
+          <p class="text-xs text-neutral-400">2014 – 2015 · Jakarta</p>
+          <h3 class="mt-1 font-display text-lg font-medium text-black">MarkPlus, Inc.</h3>
+          <p class="mt-2 text-xs leading-relaxed text-neutral-600">HR programs, reports & SOPs for automotive and logistics.</p>
+        </div>
+      </div>
+
+      <!-- Compact Skills Pills -->
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="rounded-full bg-neutral-200/70 px-3.5 py-1.5 text-xs font-medium text-neutral-800">Strategy & Operations</span>
+        <span class="rounded-full bg-neutral-200/70 px-3.5 py-1.5 text-xs font-medium text-neutral-800">Consulting</span>
+        <span class="rounded-full bg-neutral-200/70 px-3.5 py-1.5 text-xs font-medium text-neutral-800">Project Management</span>
+        <span class="rounded-full bg-neutral-200/70 px-3.5 py-1.5 text-xs font-medium text-neutral-800">Stakeholder Management</span>
+        <span class="rounded-full bg-neutral-200/70 px-3.5 py-1.5 text-xs font-medium text-neutral-800">English & Indonesian</span>
+      </div>
+    </section>
+
+    <!-- How It Works (Visual 3-Step Strip) -->
+    <section id="how-it-works" class="reveal border-t border-black/10 py-16">
+      <p class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">Getting started</p>
+      <h2 class="mt-2 font-display text-3xl font-medium tracking-tight text-black">How it works</h2>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-black/10 bg-white p-6">
+          <p class="font-display text-sm font-medium text-neutral-400">Step 1</p>
+          <h3 class="mt-2 font-display text-lg font-medium text-black">Submit the form</h3>
+          <p class="mt-1.5 text-sm text-neutral-600">Share your stage, CV link, and what you hope to get out of the chat.</p>
+        </div>
+        <div class="rounded-2xl border border-black/10 bg-white p-6">
+          <p class="font-display text-sm font-medium text-neutral-400">Step 2</p>
+          <h3 class="mt-2 font-display text-lg font-medium text-black">Review & selection</h3>
+          <p class="mt-1.5 text-sm text-neutral-600">Due to limited bandwidth, I select profiles that best match my experience.</p>
+        </div>
+        <div class="rounded-2xl border border-black/10 bg-white p-6">
+          <p class="font-display text-sm font-medium text-neutral-400">Step 3</p>
+          <h3 class="mt-2 font-display text-lg font-medium text-black">Book via email</h3>
+          <p class="mt-1.5 text-sm text-neutral-600">If selected, I'll email you a link to book your 45–60 minute slot.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact FAQ -->
+    <section id="faq" class="reveal border-t border-black/10 py-16">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">FAQ</p>
+          <h2 class="mt-2 font-display text-3xl font-medium tracking-tight text-black">Quick answers</h2>
+        </div>
+
+        <div class="divide-y divide-black/10 rounded-2xl border border-black/10 bg-white px-6 md:col-span-8">
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-black sm:text-base">
+              Is this mentorship completely free?
+              <span class="faq-icon text-xl font-light text-neutral-400 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-neutral-600">Yes—100% free for final-year students and early-career professionals (1–2 years of experience).</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-black sm:text-base">
+              How long and how many sessions?
+              <span class="faq-icon text-xl font-light text-neutral-400 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-neutral-600">Each session lasts 45–60 minutes. I ask for a commitment of 2 to 4 sessions so we can build momentum.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-black sm:text-base">
+              How are participants selected?
+              <span class="faq-icon text-xl font-light text-neutral-400 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-neutral-600">Based on the expected outcome you share in the Google Form and how well it aligns with my skills and experience. Selected applicants receive a booking link via email.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-black sm:text-base">
+              Which languages can we chat in?
+              <span class="faq-icon text-xl font-light text-neutral-400 transition-transform duration-200">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-neutral-600">Either English or Bahasa Indonesia works.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-Contrast CTA Card -->
+    <section id="connect" class="reveal pb-20 pt-6">
+      <div class="rounded-3xl bg-black px-7 py-12 text-white sm:px-12 sm:py-16">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-3xl font-medium tracking-tight sm:text-5xl">Ready to request a free chat?</h2>
+          <p class="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">
+            Submit your interest through the Google Form. Each session lasts 45–60 minutes, and if selected, you'll receive an email with the link to book your slot.
+          </p>
+
+          <div class="mt-7">
+            <a href="https://forms.gle/uEikuGXWT58QnK9f9" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black transition hover:bg-neutral-200">
+              Register your application <span>↗</span>
+            </a>
+          </div>
+
+          <!-- Disclaimers -->
+          <div class="mt-10 space-y-2.5 border-t border-white/15 pt-6 text-xs leading-relaxed text-neutral-400">
+            <p>
+              <strong class="text-neutral-200">Selection disclaimer:</strong> Due to limited bandwidth, participants are selected based on the expected outcome you hope to get from the session and how well it matches my skills and experience.
+            </p>
+            <p>
+              <strong class="text-neutral-200">Personal initiative:</strong> This mentorship is purely my own personal initiative. Any guidance, advice, or points of view shared reflect my own personal opinions and do not represent any institution or company I am or have been affiliated with.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-black/10 py-8 text-center text-xs text-neutral-500">
+    <p>
+      © <span id="year"></span> The First Two Years · by Frankie · Free Mentorship ·
+      <a href="https://www.linkedin.com/in/frankieho18/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 transition hover:text-black">
+        LinkedIn
+      </a>
+    </p>
+    <p class="mt-1.5 text-[11px] text-neutral-400">
+      Views and advice shared are purely personal and do not represent any institution or company.
+    </p>
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Interactive Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+
+        tabBtns.forEach(b => {
+          b.classList.remove('bg-black', 'text-white');
+          b.classList.add('text-neutral-600');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('bg-black', 'text-white');
+        btn.classList.remove('text-neutral-600');
+        btn.setAttribute('aria-selected', 'true');
+
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === `tab-${target}`);
+        });
+      });
+    });
+
+    // Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
