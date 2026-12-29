@@ -62,8 +62,19 @@
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-md">
     <div class="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-      <a href="#" class="font-display text-lg font-semibold tracking-tight text-black sm:text-xl">
-        The First Two Years<span class="text-neutral-400">.</span>
+      <a href="#" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-black sm:text-xl">
+        <!-- Inline SVG Logo: Soft Mist Grey Rising Sun & Sumi-e Mountain Peaks -->
+        <svg class="h-8 w-8 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Soft Mist Grey rising sun arc -->
+          <path d="M18 33C18 24.7157 24.7157 18 33 18C40.1 18 46.05 22.93 47.61 29.55" stroke="#9CA3AF" stroke-width="3.2" stroke-linecap="round" />
+          <!-- Upper mountain peak (sumi ink) -->
+          <path d="M29 36C34 31.5 38 27 42 27C46 27 50 32.5 57 35" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Lower mountain peak (sumi ink) -->
+          <path d="M7 40C14 38 19 32 24 32C28 32 32 36.5 39 39" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Subtle foreground ridge -->
+          <path d="M15 47C23 43.5 31 42.5 41 40.5C45 39.7 48.5 39 52 38.5" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span>The First Two Years<span class="text-neutral-400">.</span></span>
       </a>
 
       <!-- Desktop Nav -->
@@ -126,11 +137,11 @@
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a href="https://forms.gle/uEikuGXWT58QnK9f9" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black transition hover:bg-neutral-200">
+              class="inline-flex items-center gap-2 rounded-full bg-black px-7 py-3.5 text-sm font-medium text-white transition hover:bg-neutral-800">
               Register your application <span>↗</span>
             </a>
             <a href="https://www.instagram.com/thefirsttwoyears/" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-medium text-white transition hover:border-white hover:bg-white/10">
+              class="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-medium text-black transition hover:border-black">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
