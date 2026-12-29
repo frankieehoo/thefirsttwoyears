@@ -156,38 +156,78 @@
       </div>
 
       <!-- Compact Visual Strip -->
-      <div class="reveal mt-12 grid gap-4 sm:grid-cols-3">
-        <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-200">
-          <img
-            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
-            onerror="this.src='https://placehold.co/900x560/e5e5e5/171717?text=1-on-1+Chats'"
-            alt="Minimal modern office"
-            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          />
-          <div class="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-black">
-            01 · 1-on-1 Chats
+      <div class="reveal mt-12">
+        <div class="relative overflow-hidden rounded-2xl bg-neutral-200" id="photoCarousel" aria-roledescription="carousel" aria-label="Mentorship gallery">
+          <!-- Slides Track -->
+          <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
+            <!-- Slide 1 -->
+            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80"
+                onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+1'"
+                alt="Early career in Jakarta"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <!-- Slide 2 -->
+            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+              <img
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80"
+                onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+2'"
+                alt="Consulting years"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <!-- Slide 3 -->
+            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80"
+                onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+3'"
+                alt="Moving to Dublin"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <!-- Slide 4 -->
+            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+              <img
+                src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1400&q=80"
+                onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+4'"
+                alt="Global operations in tech"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <!-- Slide 5 -->
+            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+              <img
+                src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80"
+                onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+5'"
+                alt="Giving back through mentorship"
+                class="h-full w-full object-cover"
+              />
+            </div>
           </div>
-        </div>
-        <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-200">
-          <img
-            src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80"
-            onerror="this.src='https://placehold.co/900x560/e5e5e5/171717?text=Consulting+to+Tech'"
-            alt="Clean architectural workspace"
-            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          />
-          <div class="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-black">
-            02 · Consulting → Tech
-          </div>
-        </div>
-        <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-200">
-          <img
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
-            onerror="this.src='https://placehold.co/900x560/e5e5e5/171717?text=Jakarta+to+Dublin'"
-            alt="Global collaboration"
-            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          />
-          <div class="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-black">
-            03 · Jakarta → Dublin
+
+          <!-- Previous / Next Controls -->
+          <button id="prevSlide" aria-label="Previous photo"
+            class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-sm transition hover:bg-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button id="nextSlide" aria-label="Next photo"
+            class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-sm transition hover:bg-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- Pagination Dots -->
+          <div id="carouselDots" class="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 backdrop-blur-sm">
+            <button data-slide="0" aria-label="Go to slide 1" class="carousel-dot h-2 w-5 rounded-full bg-white transition-all"></button>
+            <button data-slide="1" aria-label="Go to slide 2" class="carousel-dot h-2 w-2 rounded-full bg-white/50 transition-all hover:bg-white/80"></button>
+            <button data-slide="2" aria-label="Go to slide 3" class="carousel-dot h-2 w-2 rounded-full bg-white/50 transition-all hover:bg-white/80"></button>
+            <button data-slide="3" aria-label="Go to slide 4" class="carousel-dot h-2 w-2 rounded-full bg-white/50 transition-all hover:bg-white/80"></button>
+            <button data-slide="4" aria-label="Go to slide 5" class="carousel-dot h-2 w-2 rounded-full bg-white/50 transition-all hover:bg-white/80"></button>
           </div>
         </div>
       </div>
@@ -492,6 +532,61 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 5-Photo Carousel
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const totalSlides = dots.length;
+    let currentSlide = 0;
+    let autoPlay;
+
+    function updateCarousel(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.add('w-5', 'bg-white');
+          dot.classList.remove('w-2', 'bg-white/50');
+        } else {
+          dot.classList.add('w-2', 'bg-white/50');
+          dot.classList.remove('w-5', 'bg-white');
+        }
+      });
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlay);
+      autoPlay = setInterval(() => updateCarousel(currentSlide + 1), 5000);
+    }
+
+    document.getElementById('prevSlide').addEventListener('click', () => {
+      updateCarousel(currentSlide - 1);
+      resetAutoPlay();
+    });
+    document.getElementById('nextSlide').addEventListener('click', () => {
+      updateCarousel(currentSlide + 1);
+      resetAutoPlay();
+    });
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        updateCarousel(Number(dot.dataset.slide));
+        resetAutoPlay();
+      });
+    });
+
+    // Touch swipe support for mobile
+    const carousel = document.getElementById('photoCarousel');
+    let touchStartX = 0;
+    carousel.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    carousel.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) {
+        updateCarousel(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+        resetAutoPlay();
+      }
+    }, { passive: true });
+
+    resetAutoPlay();
   </script>
 </body>
 </html>
