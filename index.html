@@ -545,9 +545,12 @@
     function updateCarouselHeight() {
       const activeImg = slides[currentSlide];
       if (!activeImg) return;
-      const height = activeImg.getBoundingClientRect().height;
-      if (height > 0) {
-        carousel.style.height = `${height}px`;
+      const containerWidth = carousel.clientWidth;
+      if (activeImg.complete && activeImg.naturalWidth > 0 && containerWidth > 0) {
+        const targetHeight = Math.round((activeImg.naturalHeight / activeImg.naturalWidth) * containerWidth);
+        carousel.style.height = `${targetHeight}px`;
+      } else {
+        carousel.style.height = 'auto';
       }
     }
 
@@ -563,7 +566,7 @@
           dot.classList.remove('w-5', 'bg-white');
         }
       });
-      updateCarouselHeight();
+      requestAnimationFrame(updateCarouselHeight);
     }
 
     function resetAutoPlay() {
@@ -571,13 +574,21 @@
       autoPlay = setInterval(() => updateCarousel(currentSlide + 1), 5000);
     }
 
-    // Recalculate height whenever images finish loading or the window resizes
+    // Recalculate height whenever images load (including cached) or container resizes
     slides.forEach((img, i) => {
       img.addEventListener('load', () => {
         if (i === currentSlide) updateCarouselHeight();
       });
+      if (img.complete && i === currentSlide) {
+        updateCarouselHeight();
+      }
     });
-    window.addEventListener('resize', updateCarouselHeight);
+    if (window.ResizeObserver) {
+      new ResizeObserver(updateCarouselHeight).observe(carousel);
+    } else {
+      window.addEventListener('resize', updateCarouselHeight);
+    }
+    window.addEventListener('load', updateCarouselHeight);
 
     document.getElementById('prevSlide').addEventListener('click', () => {
       updateCarousel(currentSlide - 1);
