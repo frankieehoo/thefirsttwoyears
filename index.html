@@ -155,54 +155,54 @@
         </div>
       </div>
 
-      <!-- Compact Visual Strip -->
+      <!-- Auto-Resizing 5-Photo Carousel -->
       <div class="reveal mt-12">
-        <div class="relative overflow-hidden rounded-2xl bg-neutral-200" id="photoCarousel" aria-roledescription="carousel" aria-label="Mentorship gallery">
+        <div class="relative overflow-hidden rounded-2xl bg-neutral-200 transition-[height] duration-500 ease-out" id="photoCarousel" aria-roledescription="carousel" aria-label="Mentorship gallery">
           <!-- Slides Track -->
-          <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
+          <div id="carouselTrack" class="flex items-start transition-transform duration-500 ease-out">
             <!-- Slide 1 -->
-            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+            <div class="w-full shrink-0">
               <img
                 src="Screenshot%202026-12-29%208.14.56%20AM.png"
                 onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+1'"
                 alt="Early career in Jakarta"
-                class="h-full w-full object-cover"
+                class="block h-auto w-full"
               />
             </div>
             <!-- Slide 2 -->
-            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+            <div class="w-full shrink-0">
               <img
                 src="Screenshot%202026-12-28%206.12.48%20AM.png"
                 onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+2'"
                 alt="Consulting years"
-                class="h-full w-full object-cover"
+                class="block h-auto w-full"
               />
             </div>
             <!-- Slide 3 -->
-            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+            <div class="w-full shrink-0">
               <img
                 src="Screenshot%202026-12-29%208.04.20%20AM.png"
                 onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+3'"
                 alt="Moving to Dublin"
-                class="h-full w-full object-cover"
+                class="block h-auto w-full"
               />
             </div>
             <!-- Slide 4 -->
-            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+            <div class="w-full shrink-0">
               <img
                 src="Screenshot%202026-12-28%206.07.08%20AM.png"
                 onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+4'"
                 alt="Global operations in tech"
-                class="h-full w-full object-cover"
+                class="block h-auto w-full"
               />
             </div>
             <!-- Slide 5 -->
-            <div class="relative aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]">
+            <div class="w-full shrink-0">
               <img
                 src="Screenshot%202026-12-28%206.16.59%20AM.png"
                 onerror="this.src='https://placehold.co/1400x600/e5e5e5/171717?text=Photo+5'"
                 alt="Giving back through mentorship"
-                class="h-full w-full object-cover"
+                class="block h-auto w-full"
               />
             </div>
           </div>
@@ -233,7 +233,7 @@
       </div>
     </section>
 
-    <!-- Interactive Tabbed Section (Replaces 3 Long Wordy Sections) -->
+    <!-- Interactive Tabbed Section -->
     <section id="explore" class="reveal border-t border-black/10 py-16">
       <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
@@ -533,12 +533,23 @@
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 5-Photo Carousel
+    // 5-Photo Auto-Resizing Carousel
+    const carousel = document.getElementById('photoCarousel');
     const track = document.getElementById('carouselTrack');
+    const slides = track.querySelectorAll('img');
     const dots = document.querySelectorAll('.carousel-dot');
     const totalSlides = dots.length;
     let currentSlide = 0;
     let autoPlay;
+
+    function updateCarouselHeight() {
+      const activeImg = slides[currentSlide];
+      if (!activeImg) return;
+      const height = activeImg.getBoundingClientRect().height;
+      if (height > 0) {
+        carousel.style.height = `${height}px`;
+      }
+    }
 
     function updateCarousel(index) {
       currentSlide = (index + totalSlides) % totalSlides;
@@ -552,12 +563,21 @@
           dot.classList.remove('w-5', 'bg-white');
         }
       });
+      updateCarouselHeight();
     }
 
     function resetAutoPlay() {
       clearInterval(autoPlay);
       autoPlay = setInterval(() => updateCarousel(currentSlide + 1), 5000);
     }
+
+    // Recalculate height whenever images finish loading or the window resizes
+    slides.forEach((img, i) => {
+      img.addEventListener('load', () => {
+        if (i === currentSlide) updateCarouselHeight();
+      });
+    });
+    window.addEventListener('resize', updateCarouselHeight);
 
     document.getElementById('prevSlide').addEventListener('click', () => {
       updateCarousel(currentSlide - 1);
@@ -575,7 +595,6 @@
     });
 
     // Touch swipe support for mobile
-    const carousel = document.getElementById('photoCarousel');
     let touchStartX = 0;
     carousel.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
     carousel.addEventListener('touchend', (e) => {
@@ -586,6 +605,7 @@
       }
     }, { passive: true });
 
+    updateCarouselHeight();
     resetAutoPlay();
   </script>
 </body>
