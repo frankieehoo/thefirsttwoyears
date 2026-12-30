@@ -135,6 +135,12 @@
             Hi, I'm Frankie. 10+ years across tech, consulting, and global ops in Jakarta & Dublin. Candid 45–60 min chats—no paywalls, just practical next steps.
           </p>
 
+          <!-- Clear Target Participants Callout -->
+          <div class="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl border border-black/10 bg-white px-3.5 py-2 text-xs text-neutral-700 sm:text-sm">
+            <span class="font-medium text-black">Who it's for:</span>
+            <span>Final-year students & early-career professionals (0–2 years experience)</span>
+          </div>
+
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a href="https://forms.gle/uEikuGXWT58QnK9f9" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-2 rounded-full bg-black px-7 py-3.5 text-sm font-medium text-white transition hover:bg-neutral-800">
@@ -174,7 +180,7 @@
       </div>
 
       <!-- Auto-Resizing 5-Photo Carousel -->
-      <div class="reveal mt-12">
+      <div class="reveal mt-12" style="overflow-anchor: none;">
         <div class="relative overflow-hidden rounded-2xl bg-neutral-200 transition-[height] duration-500 ease-out" id="photoCarousel" aria-roledescription="carousel" aria-label="Mentorship gallery">
           <!-- Slides Track -->
           <div id="carouselTrack" class="flex items-start transition-transform duration-500 ease-out">
@@ -568,8 +574,12 @@
     const totalSlides = dots.length;
     let currentSlide = 0;
     let autoPlay;
+    let isCarouselVisible = true;
 
     function updateCarouselHeight() {
+      // Only resize if the carousel is actually in view to prevent scroll jumping
+      if (!isCarouselVisible) return;
+
       const activeSlide = slides[currentSlide];
       if (!activeSlide) return;
       const img = activeSlide.querySelector('img');
@@ -604,8 +614,24 @@
 
     function resetAutoPlay() {
       clearInterval(autoPlay);
-      autoPlay = setInterval(() => updateCarousel(currentSlide + 1), 5000);
+      if (isCarouselVisible) {
+        autoPlay = setInterval(() => updateCarousel(currentSlide + 1), 5000);
+      }
     }
+
+    // Pause autoplay & height changes when user scrolls past the carousel
+    const carouselObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        isCarouselVisible = entry.isIntersecting;
+        if (isCarouselVisible) {
+          updateCarouselHeight();
+          resetAutoPlay();
+        } else {
+          clearInterval(autoPlay);
+        }
+      });
+    }, { threshold: 0.1 });
+    carouselObserver.observe(carousel);
 
     // Recompute height whenever any image finishes loading (including cached ones)
     Array.from(slides).forEach((slide, i) => {
